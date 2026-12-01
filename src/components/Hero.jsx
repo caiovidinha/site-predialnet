@@ -2,12 +2,12 @@ import React, { useState, useEffect, useRef } from 'react';
 import HeroContato from './HeroContato';
 
 /* CARROSSEL DO HERO
-   CARROSSEL_ATIVO = false → só o 1º slide (hero.webp / bannerMobile.avif), fixo.
+   CARROSSEL_ATIVO = false → só o 1º slide de SLIDES_ATIVOS, fixo.
    SLIDES_ATIVOS = quais slides de ALL_SLIDES entram (índices); todos: [0, 1, 2, 3]. */
 const CARROSSEL_ATIVO = true;
 // Barra de CEP + WhatsApp sobre o rodapé do hero (HeroContato.jsx)
 const MOSTRAR_BARRA_CEP = true;
-const SLIDES_ATIVOS = [0, 1, 2, 3];
+const SLIDES_ATIVOS = [1, 2, 3]; // o 0 (banner "Level Up") saiu
 
 const ALL_SLIDES = [
   {
@@ -36,9 +36,8 @@ const ALL_SLIDES = [
   },
 ];
 
-const slides = CARROSSEL_ATIVO
-  ? SLIDES_ATIVOS.map((i) => ALL_SLIDES[i]).filter(Boolean)
-  : ALL_SLIDES.slice(0, 1);
+const ativos = SLIDES_ATIVOS.map((i) => ALL_SLIDES[i]).filter(Boolean);
+const slides = CARROSSEL_ATIVO ? ativos : ativos.slice(0, 1);
 
 const Hero = () => {
   const [current, setCurrent] = useState(0);
