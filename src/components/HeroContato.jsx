@@ -2,10 +2,11 @@ import React, { useEffect, useState } from 'react';
 
 /* Barra sobre o rodapé do hero: consulta de CEP (leva para o assineja com o
    CEP já preenchido) e WhatsApp (mesmo link e ícone do botão flutuante).
-   Metade da barra fica sobre o banner e metade sobre a seção seguinte: as
-   margens negativas em cima E embaixo fazem a barra não ocupar espaço próprio
-   (senão sobra uma faixa branca). A seção seguinte compensa no topo
-   (Plans com afterHeroBar).
+   A barra fica logo ABAIXO do banner, por cima da seção seguinte — não cobre
+   o banner, porque os banners trazem a letra miúda da oferta no rodapé. A
+   margem negativa embaixo (16 + 56 px) faz a seção seguinte começar colada no
+   banner (senão sobra uma faixa branca), e ela compensa no topo (Plans com
+   afterHeroBar).
 
    Em desenvolvimento, PUBLIC_ASSINEJA_URL (em .env.development.local) aponta
    para o assineja local; em produção vale o endereço público. */
@@ -57,7 +58,7 @@ const HeroContato = () => {
   };
 
   return (
-    <div className="relative z-20 px-6 sm:px-[8%] md:px-[12%] -mt-7 -mb-7 font-sans">
+    <div className="relative z-20 px-6 sm:px-[8%] md:px-[12%] mt-4 -mb-[72px] font-sans">
       <div className="flex items-stretch justify-center gap-4">
 
         {/* WhatsApp — só desktop (no mobile o botão flutuante já fica perto) */}

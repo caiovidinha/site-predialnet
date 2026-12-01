@@ -3,19 +3,18 @@ import HeroContato from './HeroContato';
 
 /* CARROSSEL DO HERO
    CARROSSEL_ATIVO = false → só o 1º slide (hero.webp / bannerMobile.avif), fixo.
-   SLIDES_ATIVOS = quais slides de ALL_SLIDES entram (índices). Black Friday:
-   hero Black (0) + 1 Giga (2). Para voltar todos: [0, 1, 2, 3]. */
+   SLIDES_ATIVOS = quais slides de ALL_SLIDES entram (índices); todos: [0, 1, 2, 3]. */
 const CARROSSEL_ATIVO = true;
 // Barra de CEP + WhatsApp sobre o rodapé do hero (HeroContato.jsx)
 const MOSTRAR_BARRA_CEP = true;
-  const SLIDES_ATIVOS = [0, 2];
+const SLIDES_ATIVOS = [0, 1, 2, 3];
 
 const ALL_SLIDES = [
   {
     src: '/img/hero.webp',
     mobileSrc: '/img/bannerMobile.avif',
     alt: 'Predialnet - internet de fibra óptica',
-    link: 'https://www.predialnet.com.br/assineja?plano=black800',
+    link: 'https://www.predialnet.com.br/assineja?plano=hero',
   },
   {
     src: '/img/carrossel-hero-b.webp',
@@ -169,7 +168,7 @@ const Hero = () => {
       </div>
 
       {slides.length > 1 && (
-      <div className={`absolute ${MOSTRAR_BARRA_CEP ? 'bottom-10' : 'bottom-4'} left-1/2 -translate-x-1/2 flex gap-2 z-10`}>
+      <div className={`absolute bottom-10 sm:bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10`}>
         {slides.map((_, i) => (
           <button
             key={i}
