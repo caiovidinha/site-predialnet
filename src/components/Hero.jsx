@@ -7,7 +7,8 @@ import HeroContato from './HeroContato';
 const CARROSSEL_ATIVO = true;
 // Barra de CEP + WhatsApp sobre o rodapé do hero (HeroContato.jsx)
 const MOSTRAR_BARRA_CEP = true;
-const SLIDES_ATIVOS = [1, 2]; // saíram o 0 (banner "Level Up") e o 3 (600 Mega, até chegar a arte do 700)
+// 4 = 700 Mega (desde 15/12/2026) na frente; saíram o 0 ("Level Up") e o 3 (600 Mega)
+const SLIDES_ATIVOS = [4, 1, 2];
 
 const ALL_SLIDES = [
   {
@@ -33,6 +34,12 @@ const ALL_SLIDES = [
     mobileSrc: '/img/carrossel-hero-d-mobile.webp',
     alt: 'Plano 600 Mega com Wi-Fi Gigabit, por R$ 99,90 por mês',
     link: 'https://www.predialnet.com.br/assineja?plano=600mega',
+  },
+  {
+    src: '/img/carrossel-hero-700.webp',
+    mobileSrc: '/img/carrossel-hero-700-mobile.webp',
+    alt: 'Predialnet Fibra 700 Mega com Wi-Fi Gigabit, por R$ 99,90 por mês, sem fidelidade. Com e-books e audiobooks Skeelo',
+    link: 'https://www.predialnet.com.br/assineja?plano=700mega',
   },
 ];
 
