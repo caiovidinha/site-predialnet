@@ -46,12 +46,12 @@ const planDataBase = [
   },
   {
     id: 'gamer1giga',
-    imageCard: '/img/cardPlanos.webp',
+    imageCard: '/img/card-planos-1.jpg',
     title: 'Gamer Pro 1 Giga',
   },
 ];
 
-const Plans = ({ imageCard = '/img/cardPlanos.webp', afterHeroBar = false }) => {
+const Plans = ({ imageCard = '/img/card-planos-1.jpg', afterHeroBar = false }) => {
   const planData = React.useMemo(() => {
     const data = [...planDataBase];
     data[data.length - 1] = { ...data[data.length - 1], imageCard };
@@ -147,7 +147,7 @@ const Plans = ({ imageCard = '/img/cardPlanos.webp', afterHeroBar = false }) => 
                 <ul className="rounded-sm bg-[#e6e6e6] px-4 py-3 flex flex-col gap-2 mt-2 min-h-[94px]" aria-label="Livros digitais Skeelo">
                   {skeeloItens(plan.id).map(({ texto }) => (
                     <li key={texto} className="text-xs font-light flex items-center gap-2">
-                      <img src="/img/skeelo-icon.png" alt="" aria-hidden="true" width="15" height="16" className="flex-shrink-0 w-[15px] h-4" />
+                      <img src="/img/skeelo-icon.png" alt="" aria-hidden="true" width="13" height="14" className="flex-shrink-0 w-[13px] h-[14px]" />
                       {texto}
                     </li>
                   ))}
