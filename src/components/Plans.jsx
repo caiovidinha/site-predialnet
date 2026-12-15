@@ -145,8 +145,8 @@ const Plans = ({ imageCard = '/img/cardPlanos.webp', afterHeroBar = false }) => 
                 {/* min-h: a caixa do 700 (2 livros) ocupa o mesmo que a de 3, senão no celular
                     (cards em items-start, por causa do "Mais detalhes") o card dele fica menor */}
                 <ul className="rounded-sm bg-[#e6e6e6] px-4 py-3 flex flex-col gap-2 mt-2 min-h-[94px]" aria-label="Livros digitais Skeelo">
-                  {skeeloItens(plan.id).map(({ texto, destaque }) => (
-                    <li key={texto} className={`text-xs flex items-center gap-2 ${destaque ? 'font-medium' : 'font-light'}`}>
+                  {skeeloItens(plan.id).map(({ texto }) => (
+                    <li key={texto} className="text-xs font-light flex items-center gap-2">
                       <span className="flex-shrink-0 w-[18px] h-[18px] rounded-full bg-[#8a0005] flex items-center justify-center" aria-hidden="true">
                         <img src="/img/skeelo-icon.svg" alt="" width="10" height="11" />
                       </span>
