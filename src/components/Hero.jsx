@@ -7,8 +7,8 @@ import HeroContato from './HeroContato';
 const CARROSSEL_ATIVO = true;
 // Barra de CEP + WhatsApp sobre o rodapé do hero (HeroContato.jsx)
 const MOSTRAR_BARRA_CEP = true;
-// só o 700 Mega (desde 15/12/2026); saíram o 0 ("Level Up"), o 1 (800), o 2 (1 Giga) e o 3 (600)
-const SLIDES_ATIVOS = [4];
+// 700, 800 e 1 Giga com as artes novas (15/12/2026); fora: 0 ("Level Up"), 1 e 2 (artes antigas 800/1 Giga), 3 (600)
+const SLIDES_ATIVOS = [4, 5, 6];
 
 const ALL_SLIDES = [
   {
@@ -40,6 +40,18 @@ const ALL_SLIDES = [
     mobileSrc: '/img/carrossel-hero-700-mobile.jpg',
     alt: 'Predialnet Fibra 700 Mega com Wi-Fi Gigabit, por R$ 99,90 por mês, sem fidelidade. Com e-books e audiobooks Skeelo',
     link: 'https://www.predialnet.com.br/assineja?plano=700mega',
+  },
+  {
+    src: '/img/carrossel-hero-800.jpg',
+    mobileSrc: '/img/carrossel-hero-800-mobile.jpg',
+    alt: 'Predialnet Fibra 800 Mega, por R$ 124,90 por mês, sem fidelidade, com Wi-Fi 6. Com e-books e audiobooks Skeelo',
+    link: 'https://www.predialnet.com.br/assineja?plano=800mega',
+  },
+  {
+    src: '/img/carrossel-hero-1g.jpg',
+    mobileSrc: '/img/carrossel-hero-1g-mobile.jpg',
+    alt: 'Predialnet Fibra 1 Giga, por R$ 139,90 por mês, sem fidelidade, com Wi-Fi 6. Com e-books e audiobooks Skeelo',
+    link: 'https://www.predialnet.com.br/assineja?plano=1giga',
   },
 ];
 
@@ -174,7 +186,7 @@ const Hero = () => {
       </div>
 
       {slides.length > 1 && (
-      <div className={`absolute bottom-10 sm:bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10`}>
+      <div className={`absolute bottom-1.5 sm:bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5 sm:gap-2 z-10`}>
         {slides.map((_, i) => (
           <button
             key={i}
@@ -182,7 +194,7 @@ const Hero = () => {
             type="button"
             aria-label={`Ir para slide ${i + 1}`}
             aria-current={i === current ? 'true' : 'false'}
-            className={`h-3 rounded-full transition-all ${i === current ? 'w-8 bg-[#9c0004]' : 'w-3 bg-white/60'}`}
+            className={`h-2 sm:h-3 rounded-full transition-all ${i === current ? 'w-5 sm:w-8 bg-[#9c0004]' : 'w-2 sm:w-3 bg-white/60'}`}
           />
         ))}
       </div>

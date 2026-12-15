@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 
 const defaultSlides = [
-  { src: '/img/carrossel-b.webp', mobileSrc: '/img/carrossel-b-mobile.webp', alt: 'Promoção 1 giga', link: 'https://www.predialnet.com.br/assineja?plano=1giga', mobileLink: '' },
-  // { src: '/img/carrossel-g.webp', mobileSrc: '/img/carrossel-g-mobile.webp', alt: 'Promoção 800', link: 'https://www.predialnet.com.br/assineja?plano=800mega', mobileLink: '' },
-  // { src: '/img/carrossel-f.webp', mobileSrc: '/img/carrossel-f-mobile.webp', alt: 'Promoção 600', link: 'https://www.predialnet.com.br/assineja?plano=600mega', mobileLink: '' }, // 600 Mega: volta com a arte do 700
+  // banner-sec: artes próprias desta faixa (15/12/2026); o 1º é o 800 (no hero o 1º é o 700)
+  { src: '/img/banner-sec-800.jpg', mobileSrc: '/img/banner-sec-800-mobile.jpg', alt: 'Predialnet Fibra 800 Mega, por R$ 124,90 por mês, sem fidelidade, com Wi-Fi 6. Com e-books e audiobooks Skeelo', link: 'https://www.predialnet.com.br/assineja?plano=800mega', mobileLink: '' },
+  { src: '/img/banner-sec-700.jpg', mobileSrc: '/img/banner-sec-700-mobile.jpg', alt: 'Predialnet Fibra 700 Mega, por R$ 99,90 por mês, sem fidelidade, com Wi-Fi Gigabit. Com e-books e audiobooks Skeelo', link: 'https://www.predialnet.com.br/assineja?plano=700mega', mobileLink: '' },
+  { src: '/img/banner-sec-1g.jpg', mobileSrc: '/img/banner-sec-1g-mobile.jpg', alt: 'Predialnet Fibra 1 Giga, por R$ 139,90 por mês, sem fidelidade, com Wi-Fi 6. Com e-books e audiobooks Skeelo', link: 'https://www.predialnet.com.br/assineja?plano=1giga', mobileLink: '' },
 ];
 
 const PromoCarousel = ({
