@@ -7,8 +7,8 @@ import HeroContato from './HeroContato';
 const CARROSSEL_ATIVO = true;
 // Barra de CEP + WhatsApp sobre o rodapé do hero (HeroContato.jsx)
 const MOSTRAR_BARRA_CEP = true;
-// 4 = 700 Mega (desde 15/12/2026) na frente; saíram o 0 ("Level Up") e o 3 (600 Mega)
-const SLIDES_ATIVOS = [4, 1, 2];
+// só o 700 Mega (desde 15/12/2026); saíram o 0 ("Level Up"), o 1 (800), o 2 (1 Giga) e o 3 (600)
+const SLIDES_ATIVOS = [4];
 
 const ALL_SLIDES = [
   {
