@@ -36,8 +36,8 @@ const ALL_SLIDES = [
     link: 'https://www.predialnet.com.br/assineja?plano=600mega',
   },
   {
-    src: '/img/carrossel-hero-700.webp',
-    mobileSrc: '/img/carrossel-hero-700-mobile.webp',
+    src: '/img/carrossel-hero-700.jpg',
+    mobileSrc: '/img/carrossel-hero-700-mobile.jpg',
     alt: 'Predialnet Fibra 700 Mega com Wi-Fi Gigabit, por R$ 99,90 por mês, sem fidelidade. Com e-books e audiobooks Skeelo',
     link: 'https://www.predialnet.com.br/assineja?plano=700mega',
   },
