@@ -1,5 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { events } from '../utils/analytics';
+import OfertaModal, { OfertaDetalhes } from './OfertaModal';
+import { OFERTAS, AVISO_LEGAL, skeeloItens } from '../data/ofertas';
 
 // Paleta
 // v1:   #8a0005
@@ -10,15 +12,15 @@ import { events } from '../utils/analytics';
 
 const planDataBase = [
   {
-    id: '600mega',
+    id: '700mega',
     tagline: 'Navegue sem limites',
-    title: '600 Mega',
+    title: '700 Mega',
     price: '99,90',
     wifi: 'Wi-Fi Gigabit',
     wifiDesc: 'Conexão rápida e estável',
     // seal: { text: 'MENOR CUSTO', bg: '#dcdcdc', color: '#8a0005' },
     gamerPonto: false,
-    regulamento: 'https://www.predialnet.com.br/download/sumario-oferta-plano-fibra-600.pdf',
+    regulamento: OFERTAS['700mega'].oferta.regulamento,
   },
   {
     id: '800mega',
@@ -29,7 +31,7 @@ const planDataBase = [
     wifiDesc: 'Mais alcance e estabilidade',
     seal: { text: 'MELHOR OFERTA', bg: '#de2846', color: '#ffffff' },
     gamerPonto: false,
-    regulamento: 'https://www.predialnet.com.br/download/sumario-oferta-plano-fibra-800.pdf',
+    regulamento: OFERTAS['800mega'].oferta.regulamento,
   },
   {
     id: '1giga',
@@ -40,7 +42,7 @@ const planDataBase = [
     wifiDesc: 'Mais alcance e estabilidade',
     // seal: { text: 'MELHOR OFERTA', bg: '#8a0005', color: '#ffffff' },
     gamerPonto: false,
-    regulamento: 'https://www.predialnet.com.br/download/sumario-oferta-plano-fibra-1giga.pdf',
+    regulamento: OFERTAS['1giga'].oferta.regulamento,
   },
   {
     id: 'gamer1giga',
@@ -79,12 +81,9 @@ const Plans = ({ imageCard = '/img/cardPlanos.webp', afterHeroBar = false }) => 
     return () => observer.disconnect();
   }, [openDetails]);
 
-  const [pontoCabeado, setPontoCabeado] = useState({
-    '600mega': false,
-    '800mega': false,
-    '1giga': false,
-    'gamer1giga': true,
-  });
+
+  const [escolha, setEscolha] = useState(null);
+  const fecharEscolha = React.useCallback(() => setEscolha(null), []);
 
   const toggleDetails = (id) => setOpenDetails((prev) => (prev === id ? null : id));
 
@@ -102,8 +101,7 @@ const Plans = ({ imageCard = '/img/cardPlanos.webp', afterHeroBar = false }) => 
       <div ref={scrollRef} onScroll={handleScroll} className="mt-5 md:mt-10 flex items-start md:items-stretch overflow-x-auto snap-x snap-mandatory md:overflow-visible gap-3 pb-2 scrollbar-hide">
         {planData.map((plan) => {
           const isOpen = openDetails === plan.id;
-          const isPonto = pontoCabeado[plan.id];
-          const mobileOrderClass = { '800mega': 'order-1 md:order-2', '600mega': 'order-3 md:order-1', '1giga': 'order-2', 'gamer1giga': 'order-4' }[plan.id] ?? '';
+          const mobileOrderClass = { '800mega': 'order-1 md:order-2', '700mega': 'order-3 md:order-1', '1giga': 'order-2', 'gamer1giga': 'order-4' }[plan.id] ?? '';
 
           return (
             <div key={plan.id} ref={el => { cardRefs.current[plan.id] = el; }} className={`${mobileOrderClass} snap-start shrink-0 md:shrink w-[85%] md:w-1/4 relative pt-4 flex flex-col${plan.imageCard ? ' hidden md:flex' : ''}`}>
@@ -132,9 +130,10 @@ const Plans = ({ imageCard = '/img/cardPlanos.webp', afterHeroBar = false }) => 
                 {/* Nome do plano */}
                 <h2 className="text-[28px] font-light mb-5 tracking-[-0.01em]">{plan.title}</h2>
 
-                {/* Features */}
+                {/* Apelos: Wi-Fi (Super Wi-Fi Gigabit no 700, Wi-Fi 6 no 800 e no 1 Giga)
+                    e sem fidelidade nos checks; os livros Skeelo na caixa */}
                 <ul className="flex flex-col gap-2.5 mb-5 md:mt-5">
-                  {['Instalação Grátis', 'Sem fidelidade', 'Serviços Inteligentes'].map((feat) => (
+                  {[`Fibra com ${plan.wifi === 'Wi-Fi Gigabit' ? 'Super Wi-Fi Gigabit' : plan.wifi}`, 'Sem fidelidade'].map((feat) => (
                     <li key={feat} className="text-xs font-light flex items-center gap-1.5">
                       <svg width="12" height="10" viewBox="0 0 12 10" fill="none" className="flex-shrink-0 text-[#8a0005]" aria-hidden="true">
                         <path d="M1 5L4.5 8.5L11 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -143,53 +142,32 @@ const Plans = ({ imageCard = '/img/cardPlanos.webp', afterHeroBar = false }) => 
                     </li>
                   ))}
                 </ul>
-                {/* Ponto cabeado */}
-                <div
-                  className={` rounded-sm flex items-center justify-between px-4 py-3 bg-[#e6e6e6] transition-colors cursor-default text-sm mt-2`}
-                  // onClick={() => !plan.gamerPonto && setPontoCabeado((prev) => ({ ...prev, [plan.id]: !prev[plan.id] }))}
-                >
-                  <span className="text-[12px] font-light">
-                    <span>Super {plan.wifi}</span> <br />
-                    <span>{plan.wifiDesc}</span>
-                  </span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a0005" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="flex-shrink-0"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="#8a0005" stroke="none"/></svg>
-           
-                <div
-                  className={`hidden rounded-sm flex items-center justify-between px-4 py-3 bg-[#e6e6e6] transition-colors cursor-default text-sm mt-2`}
-                  // onClick={() => !plan.gamerPonto && setPontoCabeado((prev) => ({ ...prev, [plan.id]: !prev[plan.id] }))}
-                >
-                  <span className="text-[12px] font-light">
-                    {isPonto ? (plan.gamerPonto ? <><span>1 Ponto cabeado</span><br /><span>grátis</span></> : <><span>1 Ponto cabeado</span><br /><span>selecionado</span></>) : <><span>Adicionar ponto cabeado</span><br /><span>+R$ 30,00/mês</span></>}
-                  </span>
-                  <div
-                    className="w-6 h-6 flex-shrink-0 rounded-sm border flex items-center justify-center transition-colors"
-                    style={{ backgroundColor: isPonto ? '#00a650' : 'white', borderColor: isPonto ? '#00a650' : '#aaaaaa' }}
-                  >
-                    {isPonto && (
-                      <svg width="11" height="9" viewBox="0 0 11 9" fill="none" aria-hidden="true">
-                        <path d="M1 4.5L4 7.5L10 1.5" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    )}
-                  </div>
-                  </div>
-                </div>
+                <ul className="rounded-sm bg-[#e6e6e6] px-4 py-3 flex flex-col gap-2 mt-2" aria-label="Livros digitais Skeelo">
+                  {skeeloItens(plan.id).map(({ texto, destaque }) => (
+                    <li key={texto} className={`text-xs flex items-center gap-2 ${destaque ? 'font-medium' : 'font-light'}`}>
+                      <span className="flex-shrink-0 w-[18px] h-[18px] rounded-full bg-[#8a0005] flex items-center justify-center" aria-hidden="true">
+                        <img src="/img/skeelo-icon.svg" alt="" width="10" height="11" />
+                      </span>
+                      {texto}
+                    </li>
+                  ))}
+                </ul>
 
                 {/* Preço */}
                 <p className="text-2xl mt-auto pt-5">
-                  R$ {isPonto ? (parseFloat(plan.price.replace(',', '.')) + 30).toFixed(2).replace('.', ',') : plan.price}<span className="text-sm font-light">/mês</span>
+                  R$ {plan.price}<span className="text-sm font-light">/mês</span>
                 </p>
 
-                {/* Botão Assinar */}
-                <a
-                  href={`https://www.predialnet.com.br/assineja?plano=${plan.id}${isPonto ? '&ponto-cabeado' : ''}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block text-center py-3 rounded-sm text-xs text-white bg-[#8a0005] hover:opacity-80 transition-opacity mt-3 md:mt-5 mb-3"
+                {/* Botão Assinar — abre a escolha entre plano (sem Wi-Fi) e oferta */}
+                <button
+                  type="button"
+                  className="block w-full text-center py-3 rounded-sm text-xs text-white bg-[#8a0005] hover:opacity-80 transition-opacity mt-3 md:mt-5 mb-3"
                   aria-label={`Assinar plano ${plan.title}`}
-                  onClick={() => events.planClick(plan.title, `R$ ${plan.price}`, 'site', 'plans_section')}
+                  aria-haspopup="dialog"
+                  onClick={() => setEscolha(plan.id)}
                 >
                   Assinar
-                </a>
+                </button>
 
                 {/* Mais detalhes */}
                 <button
@@ -209,52 +187,14 @@ const Plans = ({ imageCard = '/img/cardPlanos.webp', afterHeroBar = false }) => 
                 {/* Accordion inline — mobile only */}
                 {isOpen && (
                   <div className="md:hidden mt-4 pt-4 border-t border-[#e6e6e6] flex flex-col gap-3">
-                    <p className="text-xl">Plano {plan.title}</p>
-                    <p className="text-base">Oferta com velocidade de até {plan.title}.</p>
-                    <p className="text-sm">
-                      Condições para contratação por pessoa física, sem franquia de consumo. Instalação sujeito a
-                      viabilidade técnica. Ofertas válidas para locais com cobertura fibra óptica, exceto
-                      locais com tecnologia HPNA, Rádio ou FTTH. Consulte o Regulamento.
-                    </p>
-                    <div>
-                      <p className="text-base mb-2">*Serviços Inteligentes:</p>
-                      <div className="flex flex-col gap-2 text-sm font-light">
-                        <p><span className="font-normal">· Controle Parental (1 licença)</span><br />Permite ao titular da conta controlar o horário de utilização da sua Internet.</p>
-                        <p><span className="font-normal">· Navegação mais segura</span><br />Oferece tentativa de proteção contra conexões entrantes indesejadas. Auxilia o usuário na tentativa de identificar e bloquear sites fraudulentos.</p>
-                        <p><span className="font-normal">· Predial Protect (1 Licença)</span><br />Consulte o Regulamento para gerenciamento dos Serviços Inteligentes.</p>
-                      </div>
-                    </div>
-                    <p className="text-sm">Baixe o App Minha Predialnet e gerencie seu plano.</p>
-                    <a href={plan.regulamento} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-base hover:text-[#8a0005] transition-colors">
-                      <img src="/img/regulamento.png" alt="" width="14" height="14" aria-hidden="true" />
-                      Baixe o regulamento
-                    </a>
+                    <OfertaDetalhes id={plan.id} />
                   </div>
                 )}
               </div>
               {/* Accordion desktop — flap absoluto abaixo do card */}
               {isOpen && (
                 <div className="hidden md:flex flex-col gap-3 absolute top-full left-0 right-0 z-20 border border-[#dcdcdc] border-t-0 rounded-b bg-white px-6 py-5">
-                  <p className="text-xl">Plano {plan.title}</p>
-                  <p className="text-base">Oferta com velocidade de até {plan.title}.</p>
-                  <p className="text-sm">
-                    Condições para contratação por pessoa física, sem franquia de consumo. Instalação sujeito a
-                    viabilidade técnica. Ofertas válidas para locais com cobertura fibra óptica, exceto
-                    locais com tecnologia HPNA, Rádio ou FTTH. Consulte o Regulamento.
-                  </p>
-                  <div>
-                    <p className="text-base mb-2">*Serviços Inteligentes:</p>
-                    <div className="flex flex-col gap-2 text-sm font-light">
-                      <p><span className="font-normal">· Controle Parental (1 licença)</span><br />Permite ao titular da conta controlar o horário de utilização da sua Internet.</p>
-                      <p><span className="font-normal">· Navegação mais segura</span><br />Oferece tentativa de proteção contra conexões entrantes indesejadas. Auxilia o usuário na tentativa de identificar e bloquear sites fraudulentos.</p>
-                      <p><span className="font-normal">· Predial Protect (1 Licença)</span><br />Consulte o Regulamento para gerenciamento dos Serviços Inteligentes.</p>
-                    </div>
-                  </div>
-                  <p className="text-sm">Baixe o App Minha Predialnet e gerencie seu plano.</p>
-                  <a href={plan.regulamento} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-base hover:text-[#8a0005] transition-colors">
-                    <img src="/img/regulamento.png" alt="" width="14" height="14" aria-hidden="true" />
-                    Baixe o regulamento
-                  </a>
+                  <OfertaDetalhes id={plan.id} />
                 </div>
               )}
               </>
@@ -295,9 +235,11 @@ const Plans = ({ imageCard = '/img/cardPlanos.webp', afterHeroBar = false }) => 
 
       {/* Rodapé — OBS */}
       <div className="mt-5 w-full flex items-start font-light text-xs flex-col gap-1">
-        <p className="text-white text-[8px] md:text-[10px] w-full leading-3">Consulte o Regulamento para gerenciamento dos Serviços Inteligentes. OBS: Condições para contratação por pessoa física, sem franquia de consumo. Instalação sujeito a viabilidade técnica. Ofertas válidas para locais com cobertura fibra óptica, exceto locais com tecnologia Rádio ou FTTH. Consulte o Regulamento.
+        <p className="text-white text-[8px] md:text-[10px] w-full leading-3">{AVISO_LEGAL}
         </p>
       </div>
+
+      <OfertaModal planId={escolha} onClose={fecharEscolha} />
     </div>
   );
 };

@@ -1,15 +1,17 @@
 import React, { useState, useRef, useEffect } from 'react';
+import OfertaModal, { OfertaDetalhes } from './OfertaModal';
+import { OFERTAS } from '../data/ofertas';
 
 const plans = [
   {
-    id: '600mega',
+    id: '700mega',
     seal: 'Diversão e trabalho remoto',
-    title: '600 Mega',
+    title: '700 Mega',
     img: '/img/ideal-600.webp',
     description:
       'Perfeito para entretenimento online e ótimo para consumir conteúdos em plataformas de streaming. Também ideal para trabalho remoto, proporcionando conexões estáveis e agilidade no envio e recebimento de arquivos.',
-    btnLabel: 'Assinar 600 Mega',
-    regulamento: 'https://www.predialnet.com.br/download/sumario-oferta-plano-fibra-600.pdf',
+    btnLabel: 'Assinar 700 Mega',
+    regulamento: OFERTAS['700mega'].oferta.regulamento,
   },
   {
     id: '800mega',
@@ -19,7 +21,7 @@ const plans = [
     description:
       'Indicado para ambientes com múltiplos dispositivos conectados, casas inteligentes e uso frequente de serviços em nuvem. Também ideal para o consumo de conteúdo em 4K e jogos online com desempenho e performance.',
     btnLabel: 'Assinar 800 Mega',
-    regulamento: 'https://www.predialnet.com.br/download/sumario-oferta-plano-fibra-800.pdf',
+    regulamento: OFERTAS['800mega'].oferta.regulamento,
   },
   {
     id: '1giga',
@@ -29,7 +31,7 @@ const plans = [
     description:
       'Ideal para tarefas exigentes, como edição de áudio e vídeo e jogos em nuvem, além de conteúdos em 4K, HDR e 8K. Ideal também para ambientes com vários dispositivos conectados e alta velocidade de download e upload.',
     btnLabel: 'Assinar 1 Giga',
-    regulamento: 'https://www.predialnet.com.br/download/sumario-oferta-plano-fibra-1giga.pdf',
+    regulamento: OFERTAS['1giga'].oferta.regulamento,
   },
   {
     id: 'gamer1giga',
@@ -39,6 +41,8 @@ const plans = [
 ];
 
 const IdealPlans = () => {
+  const [escolha, setEscolha] = useState(null);
+  const fecharEscolha = React.useCallback(() => setEscolha(null), []);
   const scrollRef = useRef(null);
   const [activeDot, setActiveDot] = useState(0);
   const visiblePlans = plans.filter(p => !p.imageCard);
@@ -113,16 +117,16 @@ const IdealPlans = () => {
                   {/* Descrição */}
                   <p className="text-sm font-light mb-5">{plan.description}</p>
 
-                  {/* Botão Assinar */}
-                  <a
-                    href={`https://www.predialnet.com.br/assineja?plano=${plan.id}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block text-center py-3 text-xs text-white bg-[#8a0005] hover:opacity-80 transition-opacity rounded-sm mb-3"
+                  {/* Botão Assinar — abre a escolha entre plano (sem Wi-Fi) e oferta */}
+                  <button
+                    type="button"
+                    className="block w-full text-center py-3 text-xs text-white bg-[#8a0005] hover:opacity-80 transition-opacity rounded-sm mb-3"
                     aria-label={plan.btnLabel}
+                    aria-haspopup="dialog"
+                    onClick={() => setEscolha(plan.id)}
                   >
                     {plan.btnLabel}
-                  </a>
+                  </button>
 
                   {/* Mais detalhes */}
                   <button
@@ -145,43 +149,7 @@ const IdealPlans = () => {
                   {/* Accordion inline — mobile only */}
                   {isOpen && (
                     <div className="md:hidden mt-4 pt-4 border-t border-[#e6e6e6] flex flex-col gap-3">
-                      <p className="text-xl">Plano {plan.title}</p>
-                      <p className="text-base">Oferta com velocidade de até {plan.title}.</p>
-                      <p className="text-sm">
-                        Condições para contratação por pessoa física, sem franquia de consumo. Instalação sujeito a
-                        viabilidade técnica. Ofertas válidas para locais com cobertura fibra óptica, exceto
-                        locais com tecnologia HPNA, Rádio ou FTTH. Consulte o Regulamento.
-                      </p>
-                      <div>
-                        <p className="text-base mb-2">*Serviços Inteligentes:</p>
-                        <div className="flex flex-col gap-2 text-sm font-light">
-                          <p>
-                            <span className="font-normal">· Controle Parental (1 licença)</span><br />
-                            Permite ao titular da conta controlar o horário de utilização da sua Internet.
-                          </p>
-                          <p>
-                            <span className="font-normal">· Navegação mais segura</span><br />
-                            Oferece tentativa de proteção contra conexões entrantes indesejadas.
-                            Auxilia o usuário na tentativa de identificar e bloquear sites fraudulentos.
-                          </p>
-                          <p>
-                            <span className="font-normal">· Predial Protect (1 Licença)</span><br />
-                            Consulte o Regulamento para gerenciamento dos Serviços Inteligentes.
-                          </p>
-                        </div>
-                      </div>
-                      <p className="text-sm">
-                        Baixe o App Minha Predialnet e gerencie seu plano.
-                      </p>
-                      <a
-                        href={plan.regulamento}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 text-base hover:text-[#8a0005] transition-colors"
-                      >
-                        <img src="/img/regulamento.png" alt="" width="14" height="14" aria-hidden="true" />
-                        Baixe o regulamento
-                      </a>
+                      <OfertaDetalhes id={plan.id} />
                     </div>
                   )}
                 </div>
@@ -189,43 +157,7 @@ const IdealPlans = () => {
               {/* Accordion desktop — flap absoluto abaixo do card */}
               {isOpen && (
                 <div className="hidden md:flex flex-col gap-3 absolute top-full left-0 right-0 z-20 border border-[#dcdcdc] border-t-0 rounded-b bg-white px-7 py-5">
-                  <p className="text-xl">Plano {plan.title}</p>
-                  <p className="text-base">Oferta com velocidade de até {plan.title}.</p>
-                  <p className="text-sm">
-                    Condições para contratação por pessoa física, sem franquia de consumo. Instalação sujeito a
-                    viabilidade técnica. Ofertas válidas para locais com cobertura fibra óptica, exceto
-                    locais com tecnologia HPNA, Rádio ou FTTH. Consulte o Regulamento.
-                  </p>
-                  <div>
-                    <p className="text-base mb-2">*Serviços Inteligentes:</p>
-                    <div className="flex flex-col gap-2 text-sm font-light">
-                      <p>
-                        <span className="font-normal">· Controle Parental (1 licença)</span><br />
-                        Permite ao titular da conta controlar o horário de utilização da sua Internet.
-                      </p>
-                      <p>
-                        <span className="font-normal">· Navegação mais segura</span><br />
-                        Oferece tentativa de proteção contra conexões entrantes indesejadas.
-                        Auxilia o usuário na tentativa de identificar e bloquear sites fraudulentos.
-                      </p>
-                      <p>
-                        <span className="font-normal">· Predial Protect (1 Licença)</span><br />
-                        Consulte o Regulamento para gerenciamento dos Serviços Inteligentes.
-                      </p>
-                    </div>
-                  </div>
-                  <p className="text-sm">
-                    Baixe o App Minha Predialnet e gerencie seu plano.
-                  </p>
-                  <a
-                    href={plan.regulamento}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-base hover:text-[#8a0005] transition-colors"
-                  >
-                    <img src="/img/regulamento.png" alt="" width="14" height="14" aria-hidden="true" />
-                    Baixe o regulamento
-                  </a>
+                  <OfertaDetalhes id={plan.id} />
                 </div>
               )}
               </>
@@ -261,6 +193,8 @@ const IdealPlans = () => {
           />
         ))}
       </div>
+
+      <OfertaModal planId={escolha} onClose={fecharEscolha} origem="ideal_plans" />
     </section>
   );
 };
