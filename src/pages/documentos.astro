@@ -374,12 +374,12 @@ const documents = {
     </div>
 
     <!-- Seção Ofertas fora do prazo de comercialização -->
-    <div class="mt-10 md:mt-16 md:mb-10">
-      <p class="text-sm font-light text-[#6b6b6b] mb-1">Documentos</p>
-      <h2 class="text-[1.65rem] md:text-3xl leading-8 font-light mb-1">Ofertas fora do prazo de comercialização</h2>
-      <p class="text-lg font-light leading-6 mb-8">Regulamentos e etiquetas de ofertas que não estão mais à venda</p>
+    <details class="mt-8 md:mt-10">
+      <summary class="block w-fit max-w-full cursor-pointer list-none text-sm font-light text-[#8a0005] underline underline-offset-2 [&::-webkit-details-marker]:hidden">
+        Ofertas fora do prazo de comercialização
+      </summary>
 
-      <div class="flex flex-col gap-3">
+      <div class="mt-5 flex flex-col gap-3">
         {documents['Fora do prazo'].map((doc) => (
           <div class="flex flex-row items-center gap-3">
             <p class="text-sm font-light leading-snug">
@@ -397,7 +397,7 @@ const documents = {
           </div>
         ))}
       </div>
-    </div>
+    </details>
 
   </div>
   
