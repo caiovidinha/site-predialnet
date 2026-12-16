@@ -1,11 +1,22 @@
 ---
-/* Últimos artigos do blog (blog.predialnet.com.br), discretos no fim da home.
+/* Últimos artigos do blog (blog.predialnet.com.br), no fim da home.
    Os artigos vêm da API do blog no BUILD, então o HTML já sai com os links
-   (bom para o SEO) e a página não faz nenhuma requisição a mais no navegador.
+   (bom para o SEO). As capas são baixadas no build e saem redimensionadas em
+   webp pelo próprio site (astro:assets; o domínio da API está liberado em
+   image.domains no astro.config) — as originais têm 2560px.
    Se a API falhar ou não houver artigos, a seção simplesmente não aparece.
    Artigo novo no blog só entra aqui no próximo deploy do site. */
+import { Image } from 'astro:assets';
+
 const BLOG = 'https://blog.predialnet.com.br';
 const API = 'https://appgw.predialnet.com.br/blog/artigos?por_pagina=3&ordem=recentes';
+
+interface Capa {
+  url: string;
+  alt?: string;
+  largura?: number;
+  altura?: number;
+}
 
 interface Artigo {
   slug: string;
@@ -13,6 +24,7 @@ interface Artigo {
   resumo?: string;
   categoria?: string;
   tempo_leitura?: number;
+  capa?: Capa | null;
   seo?: { noindex?: boolean };
 }
 
@@ -31,25 +43,50 @@ try {
 ---
 
 {artigos.length > 0 && (
-  <section aria-labelledby="blog-recentes-titulo" class="bg-white py-10 px-6 sm:px-[8%] md:px-[12%] font-sans text-[#3d3838]">
-    <div class="flex items-baseline justify-between gap-4 mb-5">
-      <h2 id="blog-recentes-titulo" class="text-lg font-light leading-6">Do blog da Predialnet</h2>
-      <a href={BLOG} class="text-sm text-[#555] underline hover:text-[#9c0004] shrink-0">Ver todos os artigos</a>
+  <section aria-labelledby="blog-recentes-titulo" class="bg-[#f7f7f7] py-12 px-6 sm:px-[8%] md:px-[12%] font-sans text-[#3d3838]">
+    <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-1 mb-6">
+      <div>
+        <h2 id="blog-recentes-titulo" class="text-[1.4rem] md:text-2xl leading-8 font-light tracking-[-0.01em]">Do blog da Predialnet</h2>
+        <p class="text-sm font-light text-[#555]">Dicas de internet, Wi-Fi e tecnologia</p>
+      </div>
+      <a href={BLOG} class="text-sm text-[#9c0004] hover:underline">Ver todos os artigos →</a>
     </div>
-    <ul class="grid gap-6 md:grid-cols-3">
+    <ul class="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-6 scrollbar-hide -mx-6 px-6 pb-2 sm:-mx-10 sm:px-10 sm:scroll-px-10 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible">
       {artigos.map((a: Artigo) => (
-        <li>
-          <article class="border-t border-[#dcdcdc] pt-4">
-            {a.categoria && (
-              <p class="text-xs text-[#777] mb-1">
-                {a.categoria}{a.tempo_leitura ? ` · ${a.tempo_leitura} min de leitura` : ''}
-              </p>
-            )}
-            <h3 class="text-base leading-snug mb-2">
-              <a href={`${BLOG}/${a.slug}`} class="hover:text-[#9c0004] hover:underline">{a.titulo}</a>
-            </h3>
-            {a.resumo && <p class="text-sm font-light text-[#555] leading-relaxed line-clamp-2">{a.resumo}</p>}
-          </article>
+        <li class="flex snap-start shrink-0 w-[82%] sm:w-[60%] md:w-auto">
+          <a
+            href={`${BLOG}/${a.slug}`}
+            class="group flex flex-col w-full bg-white border border-[#e2e2e2] rounded-md overflow-hidden shadow-sm transition hover:shadow-md hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#9c0004]"
+          >
+            <div class="aspect-[16/9] bg-[#e6e6e6] overflow-hidden">
+              {a.capa?.url && (
+                <Image
+                  src={a.capa.url}
+                  alt={a.capa.alt || a.titulo}
+                  width={640}
+                  height={360}
+                  widths={[400, 640, 960]}
+                  sizes="(min-width: 768px) 30vw, 82vw"
+                  format="webp"
+                  quality={75}
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              )}
+            </div>
+            <article class="flex flex-col flex-1 p-5">
+              {a.categoria && (
+                <p class="flex items-center gap-2 text-xs text-[#777] mb-2">
+                  <span class="rounded-full bg-[#fbe9ea] text-[#9c0004] px-2.5 py-0.5">{a.categoria}</span>
+                  {a.tempo_leitura ? <span>{a.tempo_leitura} min de leitura</span> : null}
+                </p>
+              )}
+              <h3 class="text-base leading-snug mb-2 group-hover:text-[#9c0004]">{a.titulo}</h3>
+              {a.resumo && <p class="text-sm font-light text-[#555] leading-relaxed line-clamp-3">{a.resumo}</p>}
+              <span class="mt-auto pt-4 text-sm text-[#9c0004]">Ler artigo →</span>
+            </article>
+          </a>
         </li>
       ))}
     </ul>

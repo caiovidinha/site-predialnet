@@ -11,6 +11,10 @@ export default defineConfig({
     })
   ],
   output: 'static',
+  // capas do blog (BlogRecentes) são baixadas e otimizadas no build
+  image: {
+    domains: ['appgw.predialnet.com.br'],
+  },
   security: {
     checkOrigin: true
   },
