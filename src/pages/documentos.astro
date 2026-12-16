@@ -293,6 +293,25 @@ const documents = {
       link: 'https://www.predialnet.com.br/download/regulamento-plano-predialfone-ideal-plus.pdf',
     },
   ],
+  // Ofertas que não estão mais à venda (PDFs no FTP, em web/download)
+  'Fora do prazo': [
+    {
+      title: 'Regulamento "Oferta Connect 40"',
+      link: 'https://www.predialnet.com.br/download/Fora-do-prazo_Regulamento_Oferta_Connect_40.pdf',
+    },
+    {
+      title: 'Etiqueta Padrão "Oferta Connect 40"',
+      link: 'https://www.predialnet.com.br/download/Fora-do-prazo_Etiqueta-padrao_Oferta_Connect_40.pdf',
+    },
+    {
+      title: 'Regulamento "Plano 40"',
+      link: 'https://www.predialnet.com.br/download/Fora-do-prazo_Regulamento_Plano_40.pdf',
+    },
+    {
+      title: 'Etiqueta Padrão "Plano 40"',
+      link: 'https://www.predialnet.com.br/download/Fora-do-prazo_Etiqueta-padrao_Plano_40.pdf',
+    },
+  ],
 };
 ---
 
@@ -336,6 +355,32 @@ const documents = {
 
       <div class="flex flex-col gap-3">
         {documents['Telefonia'].map((doc) => (
+          <div class="flex flex-row items-center gap-3">
+            <p class="text-sm font-light leading-snug">
+              {doc.title}
+             <br class="md:hidden"/>
+              <a
+                href={doc.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="md:ml-2 text-xs text-[#8a0005] hover:underline underline-offset-2 transition-opacity"
+              >
+                Download PDF
+              </a>
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Seção Ofertas fora do prazo de comercialização -->
+    <div class="mt-10 md:mt-16 md:mb-10">
+      <p class="text-sm font-light text-[#6b6b6b] mb-1">Documentos</p>
+      <h2 class="text-[1.65rem] md:text-3xl leading-8 font-light mb-1">Ofertas fora do prazo de comercialização</h2>
+      <p class="text-lg font-light leading-6 mb-8">Regulamentos e etiquetas de ofertas que não estão mais à venda</p>
+
+      <div class="flex flex-col gap-3">
+        {documents['Fora do prazo'].map((doc) => (
           <div class="flex flex-row items-center gap-3">
             <p class="text-sm font-light leading-snug">
               {doc.title}
