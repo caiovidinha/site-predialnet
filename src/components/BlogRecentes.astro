@@ -7,17 +7,26 @@
 const BLOG = 'https://blog.predialnet.com.br';
 const API = 'https://appgw.predialnet.com.br/blog/artigos?por_pagina=3&ordem=recentes';
 
-let artigos = [];
+interface Artigo {
+  slug: string;
+  titulo: string;
+  resumo?: string;
+  categoria?: string;
+  tempo_leitura?: number;
+  seo?: { noindex?: boolean };
+}
+
+let artigos: Artigo[] = [];
 try {
   const res = await fetch(API, { signal: AbortSignal.timeout(8000) });
   if (res.ok) {
     const data = await res.json();
-    artigos = (data.artigos || [])
+    artigos = ((data.artigos || []) as Artigo[])
       .filter((a) => a.slug && a.titulo && !a.seo?.noindex)
       .slice(0, 3);
   }
 } catch (e) {
-  console.warn('[BlogRecentes] sem artigos do blog:', e?.message || e);
+  console.warn('[BlogRecentes] sem artigos do blog:', e instanceof Error ? e.message : e);
 }
 ---
 
@@ -28,7 +37,7 @@ try {
       <a href={BLOG} class="text-sm text-[#555] underline hover:text-[#9c0004] shrink-0">Ver todos os artigos</a>
     </div>
     <ul class="grid gap-6 md:grid-cols-3">
-      {artigos.map((a) => (
+      {artigos.map((a: Artigo) => (
         <li>
           <article class="border-t border-[#dcdcdc] pt-4">
             {a.categoria && (
