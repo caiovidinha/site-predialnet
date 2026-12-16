@@ -1,0 +1,48 @@
+---
+/* Últimos artigos do blog (blog.predialnet.com.br), discretos no fim da home.
+   Os artigos vêm da API do blog no BUILD, então o HTML já sai com os links
+   (bom para o SEO) e a página não faz nenhuma requisição a mais no navegador.
+   Se a API falhar ou não houver artigos, a seção simplesmente não aparece.
+   Artigo novo no blog só entra aqui no próximo deploy do site. */
+const BLOG = 'https://blog.predialnet.com.br';
+const API = 'https://appgw.predialnet.com.br/blog/artigos?por_pagina=3&ordem=recentes';
+
+let artigos = [];
+try {
+  const res = await fetch(API, { signal: AbortSignal.timeout(8000) });
+  if (res.ok) {
+    const data = await res.json();
+    artigos = (data.artigos || [])
+      .filter((a) => a.slug && a.titulo && !a.seo?.noindex)
+      .slice(0, 3);
+  }
+} catch (e) {
+  console.warn('[BlogRecentes] sem artigos do blog:', e?.message || e);
+}
+---
+
+{artigos.length > 0 && (
+  <section aria-labelledby="blog-recentes-titulo" class="bg-white py-10 px-6 sm:px-[8%] md:px-[12%] font-sans text-[#3d3838]">
+    <div class="flex items-baseline justify-between gap-4 mb-5">
+      <h2 id="blog-recentes-titulo" class="text-lg font-light leading-6">Do blog da Predialnet</h2>
+      <a href={BLOG} class="text-sm text-[#555] underline hover:text-[#9c0004] shrink-0">Ver todos os artigos</a>
+    </div>
+    <ul class="grid gap-6 md:grid-cols-3">
+      {artigos.map((a) => (
+        <li>
+          <article class="border-t border-[#dcdcdc] pt-4">
+            {a.categoria && (
+              <p class="text-xs text-[#777] mb-1">
+                {a.categoria}{a.tempo_leitura ? ` · ${a.tempo_leitura} min de leitura` : ''}
+              </p>
+            )}
+            <h3 class="text-base leading-snug mb-2">
+              <a href={`${BLOG}/${a.slug}`} class="hover:text-[#9c0004] hover:underline">{a.titulo}</a>
+            </h3>
+            {a.resumo && <p class="text-sm font-light text-[#555] leading-relaxed line-clamp-2">{a.resumo}</p>}
+          </article>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

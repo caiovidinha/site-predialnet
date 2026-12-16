@@ -12,6 +12,7 @@ import TelefoniaSection from '../components/TelefoniaSection';
 import Others from '../components/Others';
 import ClienteAtendimento from '../components/ClienteAtendimento';
 import Footer from '../components/Footer.astro';
+import BlogRecentes from '../components/BlogRecentes.astro';
 ---
 
 <Layout title="Predialnet">
@@ -45,5 +46,6 @@ import Footer from '../components/Footer.astro';
   <ClienteAtendimento client:visible />
   <Plans imageCard="/img/card-planos-2.jpg" client:visible />
   <Contrate client:visible />
+  <BlogRecentes />
   <Footer />
 </Layout>
