@@ -11,11 +11,11 @@ const MIN_BYTES = 80 * 1024; // só mexe em arquivos maiores que isso
 
 // Largura máxima conforme onde a imagem aparece no site
 function maxWidthFor(file) {
-  if (/^card/i.test(file)) return 720;                  // cards de plano (1/4 da tela)
-  if (/^(navega-|ideal-|banner_via_radio)/i.test(file)) return 900; // cards das seções
-  if (/^foto_empresa_mobile/i.test(file)) return 800;
-  if (/^foto_empresa/i.test(file)) return 1200;         // coluna de 45%
-  if (/mobile/i.test(file)) return 1080;                // versões para celular
+  if (/^card/i.test(file)) return 1080;                 // cards de plano (1/4 da tela)
+  if (/^(navega-|ideal-|banner_via_radio)/i.test(file)) return 1400; // cards das seções
+  if (/^foto_empresa_mobile/i.test(file)) return 1200;
+  if (/^foto_empresa/i.test(file)) return 1800;         // coluna de 45%
+  if (/mobile/i.test(file)) return 1200;                // versões para celular
   return 1920;                                          // banners de largura total
 }
 
@@ -38,10 +38,10 @@ for (const file of files) {
   let pipeline = sharp(origPath).resize({ width, withoutEnlargement: true });
 
   const ext = file.split('.').pop().toLowerCase();
-  if (ext === 'webp') pipeline = pipeline.webp({ quality: 75, effort: 6 });
-  else if (ext === 'avif') pipeline = pipeline.avif({ quality: 55, effort: 5 });
+  if (ext === 'webp') pipeline = pipeline.webp({ quality: 82, effort: 6, smartSubsample: true });
+  else if (ext === 'avif') pipeline = pipeline.avif({ quality: 62, effort: 5, chromaSubsampling: '4:4:4' });
   else if (ext === 'png') pipeline = pipeline.png({ compressionLevel: 9 });
-  else pipeline = pipeline.jpeg({ quality: 78, mozjpeg: true });
+  else pipeline = pipeline.jpeg({ quality: 85, mozjpeg: true, chromaSubsampling: '4:4:4' });
 
   const buf = await pipeline.toBuffer();
   before += origSize;
