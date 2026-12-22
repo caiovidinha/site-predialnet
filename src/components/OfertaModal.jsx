@@ -136,21 +136,19 @@ const OfertaModal = ({ planId, onClose, origem = 'plans_section' }) => {
         role="dialog"
         aria-modal="true"
         aria-labelledby="oferta-modal-titulo"
-        className="relative bg-[#f4f5f5] w-full md:max-w-3xl max-h-[85vh] supports-[height:1dvh]:max-h-[85dvh] md:!max-h-[92vh] overflow-y-auto overscroll-contain rounded-t-xl md:rounded-xl px-5 md:px-8 pb-6 text-[#3d3838]"
+        className="relative bg-[#f4f5f5] w-full md:max-w-3xl max-h-[92vh] overflow-y-auto rounded-t-xl md:rounded-xl px-5 md:px-8 pt-7 pb-6 text-[#3d3838]"
       >
-        {/* título e X ficam presos no topo: antes o X rolava junto e sumia */}
-        <div className="sticky top-0 z-20 -mx-5 md:-mx-8 pl-5 md:pl-8 pr-2 md:pr-4 pt-4 pb-1 bg-[#f4f5f5] flex items-center justify-between">
-          <h2 id="oferta-modal-titulo" className="text-2xl font-light">{dados.titulo}</h2>
-          <button
-            ref={fecharRef}
-            type="button"
-            onClick={fechar}
-            aria-label="Fechar"
-            className="w-11 h-11 flex-shrink-0 flex items-center justify-center text-4xl font-thin leading-none text-[#3d3838] hover:text-[#8a0005]"
-          >
-            &times;
-          </button>
-        </div>
+        <button
+          ref={fecharRef}
+          type="button"
+          onClick={fechar}
+          aria-label="Fechar"
+          className="absolute top-3 right-4 text-3xl font-thin leading-none text-[#8f8f8f] hover:text-[#3d3838]"
+        >
+          &times;
+        </button>
+
+        <h2 id="oferta-modal-titulo" className="text-2xl font-light pr-8">{dados.titulo}</h2>
         <p className="text-sm font-light mt-1">{dados.velocidade}. Escolha como quer contratar:</p>
 
         <div className="relative flex flex-col md:flex-row gap-4 md:gap-6 mt-5">
