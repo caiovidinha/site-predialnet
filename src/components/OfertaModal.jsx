@@ -125,6 +125,8 @@ const OfertaModal = ({ planId, onClose, origem = 'plans_section' }) => {
 
   if (!dados) return null;
 
+  /* altura em % e dvh, nunca vh: no Safari do iPhone o vh ignora as barras do
+     navegador, a janela passava da tela e o título e o X ficavam inalcançáveis */
   /* portal no body: dentro das seções, um ancestral com transform/overflow
      prendia o position: fixed e a janela abria deslocada */
   return createPortal(
@@ -136,7 +138,7 @@ const OfertaModal = ({ planId, onClose, origem = 'plans_section' }) => {
         role="dialog"
         aria-modal="true"
         aria-labelledby="oferta-modal-titulo"
-        className="relative bg-[#f4f5f5] w-full md:max-w-3xl max-h-[92vh] overflow-y-auto rounded-t-xl md:rounded-xl px-5 md:px-8 pt-7 pb-6 text-[#3d3838]"
+        className="relative bg-[#f4f5f5] w-full md:max-w-3xl max-h-[92%] supports-[height:1dvh]:max-h-[min(92%,92dvh)] overflow-y-auto rounded-t-xl md:rounded-xl px-5 md:px-8 pt-7 pb-6 text-[#3d3838]"
       >
         <button
           ref={fecharRef}
