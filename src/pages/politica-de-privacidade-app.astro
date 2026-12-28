@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import SecNavBar from '../components/SecNavBar.astro';
+import Footer from '../components/Footer.astro';
+import { EMAIL_PRIVACIDADE, POLITICA_ATUALIZADA_EM, POLITICA_DE_PRIVACIDADE } from '../data/politicaDoApp';
+
+// O e-mail de contato, onde aparecer no texto, vira link.
+const comLink = (texto: string) => texto.split(EMAIL_PRIVACIDADE);
+---
+
+<Layout title="Política de Privacidade do aplicativo Minha Predialnet">
+  <Navbar />
+  <SecNavBar />
+  <div class="px-6 sm:px-[8%] md:px-[12%] pt-10 pb-24 font-sans bg-[#fafafa] text-[#3d3838]">
+    <p class="text-sm font-light text-[#6b6b6b] mb-1">Aplicativo Minha Predialnet</p>
+    <h1 class="text-[1.65rem] md:text-3xl leading-8 font-light mb-1">Política de Privacidade do aplicativo</h1>
+    <p class="text-sm font-light text-[#6b6b6b] mb-8">Atualizada em {POLITICA_ATUALIZADA_EM}</p>
+
+    <div class="max-w-3xl flex flex-col gap-6">
+      {POLITICA_DE_PRIVACIDADE.map(({ titulo, texto, itens }) => (
+        <section class="flex flex-col gap-2">
+          {titulo && <h2 class="text-lg font-light">{titulo}</h2>}
+          {texto?.map((t) => (
+            <p class="text-sm font-light leading-relaxed">
+              {comLink(t).map((parte, i) => (
+                <Fragment>{i > 0 && <a href={`mailto:${EMAIL_PRIVACIDADE}`} class="text-[#8a0005] hover:underline underline-offset-2">{EMAIL_PRIVACIDADE}</a>}{parte}</Fragment>
+              ))}
+            </p>
+          ))}
+          {itens && (
+            <ul class="list-disc pl-5 flex flex-col gap-1 text-sm font-light leading-relaxed marker:text-[#8a0005]">
+              {itens.map((t) => <li>{t}</li>)}
+            </ul>
+          )}
+        </section>
+      ))}
+    </div>
+  </div>
+  <Footer />
+</Layout>
