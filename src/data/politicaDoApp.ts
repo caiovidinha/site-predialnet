@@ -76,8 +76,15 @@ export const POLITICA_DE_PRIVACIDADE: Secao[] = [
   {
     titulo: "Seus direitos",
     texto: [
-      `Você pode pedir para acessar, corrigir ou excluir suas informações, inclusive a sua conta no aplicativo, pelo e-mail ${EMAIL_PRIVACIDADE}. Algumas informações do contrato podem precisar ser mantidas por obrigação legal.`,
+      `Você pode pedir para acessar, corrigir ou excluir suas informações pelo e-mail ${EMAIL_PRIVACIDADE}. Algumas informações do contrato podem precisar ser mantidas por obrigação legal.`,
       "As notificações podem ser desligadas a qualquer momento nos ajustes do aparelho.",
+    ],
+  },
+  {
+    titulo: "Excluir a sua conta",
+    texto: [
+      `No aplicativo, abra Opções, Opções da conta e toque em Excluir minha conta. A senha confirma o pedido e a exclusão acontece na hora. Sem acesso ao aplicativo, peça pelo e-mail ${EMAIL_PRIVACIDADE}, informando o seu CPF.`,
+      "São apagados o acesso, o celular de contato, as notificações, os aparelhos e o registro de uso. O contrato, as faturas e os chamados de atendimento não fazem parte da conta do aplicativo e são mantidos pelo prazo que a lei exige.",
     ],
   },
   {
