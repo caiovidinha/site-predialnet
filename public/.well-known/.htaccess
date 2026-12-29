@@ -1,0 +1,5 @@
+# O iPhone confere aqui se o app Minha Predialnet é nosso, para salvar CPF e senha.
+# O arquivo não tem extensão; a Apple espera application/json.
+<Files "apple-app-site-association">
+  ForceType application/json
+</Files>
