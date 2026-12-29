@@ -1,0 +1,30 @@
+---
+// Endereço fixo dos documentos de cada oferta, usado pelo aplicativo:
+// /ofertas/700mega/regulamento leva ao PDF vigente de src/data/ofertas.js.
+// Mudou o prazo ou o arquivo lá, o aplicativo acompanha sem ser atualizado.
+import { OFERTAS } from '../../../data/ofertas';
+
+export const getStaticPaths = () =>
+  Object.entries(OFERTAS).flatMap(([plano, { oferta }]) =>
+    ['regulamento', 'etiqueta'].map((documento) => ({
+      params: { plano, documento },
+      props: { destino: (oferta as Record<string, any>)[documento] as string },
+    })),
+  );
+
+const { destino } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0;url=${destino}`} />
+    <title>Abrindo o documento | Predialnet</title>
+  </head>
+  <body style="font-family: sans-serif; padding: 24px">
+    <p>Abrindo o documento. <a href={destino}>Se não abrir, toque aqui</a>.</p>
+  </body>
+</html>
