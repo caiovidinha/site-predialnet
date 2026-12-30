@@ -40,12 +40,15 @@ export const events = {
       plan_name: planName,
     }),
 
-  formSubmit: (formType, planName = null, success = true) => 
+  formSubmit: (formType, planName = null, success = true) => {
     trackEvent('form_submit', {
       form_type: formType,
       plan_name: planName,
       success,
-    }),
+    });
+    // o Tag Manager não repassa o form_submit: este vai direto (ver Layout.astro)
+    if (typeof window !== 'undefined') window.detalheNoGA4?.(`form_${success ? 'enviado' : 'falhou'}_${formType}`);
+  },
 
   // Upgrade de plano
   upgradeClick: (planName, planValue, device) => 

@@ -70,6 +70,13 @@ const SHOW_FRAUD_POPUP = false;
     <!-- Evento whatsapp_click: qualquer link de WhatsApp da página envia o evento ao dataLayer,
          com o local do botão (data-track-location) e o tipo de número (data-track-phone-type) -->
     <script is:inline>(function(){
+    // Manda direto ao GA4, sem depender do Tag Manager. O detalhe vai no nome do
+    // evento porque assim não precisa de cadastro no GA4 (o backoffice lê pelo nome).
+    window.detalheNoGA4=function(nome){try{
+      window.dataLayer=window.dataLayer||[];
+      nome=nome.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,40);
+      (function(){window.dataLayer.push(arguments);})('event',nome,{send_to:'G-M2RHE1G20F'});
+    }catch(e){}};
     document.addEventListener('click',function(e){
       var a=e.target&&e.target.closest&&e.target.closest('a[href*="whatsapp.com"],a[href*="wa.me"]');
       if(!a||e.defaultPrevented)return;
@@ -78,6 +85,7 @@ const SHOW_FRAUD_POPUP = false;
         link_location:a.getAttribute('data-track-location')||'nao_marcado',
         phone_type:a.getAttribute('data-track-phone-type')||'nao_informado',
         link_url:(a.href||'').split(/[?&]text=/)[0]});
+      window.detalheNoGA4('whatsapp_em_'+(a.getAttribute('data-track-location')||'nao_marcado'));
     });
     })();</script>
     
