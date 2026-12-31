@@ -93,7 +93,7 @@ export default function ResetPassword() {
   };
 
   const passwordRequirements = [
-    { label: "Pelo menos 9 caracteres", test: password.length >= 9 },
+    { label: "Pelo menos 8 caracteres", test: password.length >= 8 },
     { label: "Letra maiúscula", test: /[A-Z]/.test(password) },
     { label: "Letra minúscula", test: /[a-z]/.test(password) },
     { label: "Número", test: /\d/.test(password) },
